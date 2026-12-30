@@ -66,4 +66,4 @@ npm test
 
 ## Sobre
 
-Projeto de Cauã Amorim Costa, estudante de Engenharia de Software, desenvolvido com apoio de IA (Claude Code).
+Projeto de Cauã Amorim Costa, estudante de Engenharia de Software.
