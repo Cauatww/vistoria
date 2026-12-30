@@ -1,0 +1,14 @@
+{
+  "name": "vistoria",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  // Faz os acessos saírem pela internet pública, como os de qualquer visitante.
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "assets": { "directory": "./public/" },
+  "ratelimits": [
+    // Por visitante: 10 análises por minuto.
+    { "name": "LIMITE_VISITANTE", "namespace_id": "7101", "simple": { "limit": 10, "period": 60 } },
+    // Por site analisado: 10 análises por minuto, somando todos os visitantes.
+    { "name": "LIMITE_SITE", "namespace_id": "7102", "simple": { "limit": 10, "period": 60 } }
+  ]
+}

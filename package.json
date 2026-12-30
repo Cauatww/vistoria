@@ -1,0 +1,14 @@
+{
+  "name": "vistoria",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Analisa a segurança pública de um site e dá uma nota de A a E.",
+  "type": "module",
+  "scripts": {
+    "dev": "node dev.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
