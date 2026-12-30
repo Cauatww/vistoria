@@ -10,9 +10,17 @@ const bloqueia = { limit: async () => ({ success: false }) };
 
 function pedir(caminho, { env = {}, ...opcoes } = {}) {
   return worker.fetch(new Request(`https://vistoria.exemplo.com${caminho}`, opcoes), {
-    LIMITE_VISITANTE: libera, LIMITE_SITE: libera, ...env,
+    LIMITE_VISITANTE: libera, LIMITE_SITE: libera,
+    ASSETS: { fetch: async () => new Response("arquivo", { status: 404 }) },
+    ...env,
   });
 }
+
+test("leva quem entra por http para https", async () => {
+  const resposta = await worker.fetch(new Request("http://vistoria.exemplo.com/?site=a.com"), {});
+  assert.equal(resposta.status, 301);
+  assert.equal(resposta.headers.get("location"), "https://vistoria.exemplo.com/?site=a.com");
+});
 
 function fingirInternet(responder) {
   const visitados = [];
