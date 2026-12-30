@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vistoria: a segurança do seu site em uma nota</title>
+  <meta name="description" content="Digite o endereço de um site e veja a nota de segurança, o que está faltando e como corrigir.">
+  <link rel="icon" href="/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/estilo.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="/">Vistoria</a>
+  </header>
+
+  <main>
+    <section class="abertura">
+      <div class="pedido">
+        <h1 id="titulo" tabindex="-1">Que nota seu site tira em segurança?</h1>
+        <p id="resumo">Digite o endereço. A Vistoria confere 12 proteções e mostra como corrigir o que falta.</p>
+
+        <form id="formulario" action="/" method="get">
+          <label for="site">Endereço do site</label>
+          <div class="campo">
+            <input id="site" name="site" type="text" inputmode="url" autocomplete="off"
+              autocapitalize="none" spellcheck="false" placeholder="meusite.com.br" required>
+            <button id="botao" type="submit">Analisar</button>
+          </div>
+        </form>
+        <p id="aviso" class="aviso" role="status"></p>
+      </div>
+
+      <div class="etiqueta" id="etiqueta" aria-hidden="true">
+        <p class="ponta">Mais protegido</p>
+        <ol class="escala">
+          <li class="faixa faixa-a"><span>A</span></li>
+          <li class="faixa faixa-b"><span>B</span></li>
+          <li class="faixa faixa-c"><span>C</span></li>
+          <li class="faixa faixa-d"><span>D</span></li>
+          <li class="faixa faixa-e"><span>E</span></li>
+        </ol>
+        <div class="ponteiro" id="ponteiro" hidden></div>
+        <p class="ponta">Menos protegido</p>
+      </div>
+    </section>
+
+    <section id="laudo" class="laudo" hidden aria-label="Resultado da análise"></section>
+
+    <section class="notas">
+      <h2>O que a nota não diz</h2>
+      <p>A Vistoria olha só a configuração pública: cabeçalhos da página inicial e registros de DNS. Ela não procura falhas no código, não testa senhas e não tenta invadir. Um site com nota A ainda pode ter problemas.</p>
+      <p>Os resultados não são guardados em banco de dados.</p>
+    </section>
+  </main>
+  <noscript><p class="aviso">A análise precisa do JavaScript ativado no navegador.</p></noscript>
+</body>
+</html>
