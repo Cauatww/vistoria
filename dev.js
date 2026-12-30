@@ -27,7 +27,12 @@ function criarLimite(maximo) {
   };
 }
 
-const env = { LIMITE_VISITANTE: criarLimite(10), LIMITE_SITE: criarLimite(10) };
+const env = {
+  LIMITE_VISITANTE: criarLimite(10),
+  LIMITE_SITE: criarLimite(10),
+  // Os arquivos que existem são entregues abaixo, em responder().
+  ASSETS: { fetch: async () => new Response("Página não encontrada.", { status: 404 }) },
+};
 
 async function responder(req) {
   const url = new URL(req.url, `http://localhost:${PORTA}`);

@@ -2,7 +2,9 @@
 
 Digite o endereço de um site e receba uma nota de segurança de A a E, com o que está faltando e como corrigir.
 
-Feito com JavaScript puro, para rodar em Cloudflare Workers. Não usa nenhuma dependência externa.
+**Use agora:** [vistoria.cauaamorim.workers.dev](https://vistoria.cauaamorim.workers.dev)
+
+Feito com JavaScript puro e publicado em Cloudflare Workers. Não usa nenhuma dependência externa.
 
 ## O que é conferido
 
