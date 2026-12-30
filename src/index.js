@@ -1,5 +1,5 @@
 // Entrada do servidor (Cloudflare Worker).
-// A página fica em public/ e é entregue pela Cloudflare. Aqui só chega a API.
+// Leva quem entra por http:// para https://, entrega a página e responde a API.
 
 import { ErroDeAcesso, coletar } from "./coleta.js";
 import { ErroDeEndereco, dominioPrincipal, lerEndereco } from "./endereco.js";
@@ -62,9 +62,14 @@ async function analisar(request, env) {
 
 export default {
   async fetch(request, env) {
-    if (new URL(request.url).pathname !== "/api/analisar") {
-      return responder({ erro: "Página não encontrada." }, 404);
+    const url = new URL(request.url);
+    if (url.protocol === "http:" && url.hostname !== "localhost") {
+      url.protocol = "https:";
+      return new Response(null, { status: 301, headers: { ...CABECALHOS, Location: url.href } });
     }
+    // Página, estilo e script, com os cabeçalhos de public/_headers.
+    if (url.pathname !== "/api/analisar") return env.ASSETS.fetch(request);
+
     try {
       return await analisar(request, env);
     } catch (erro) {

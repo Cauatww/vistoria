@@ -9,8 +9,8 @@ const MAXIMO_DE_SALTOS = 5;
 const TEMPO_LIMITE = 8000; // milissegundos
 
 /** Acessa um endereço e segue os redirecionamentos, conferindo cada um. */
-export async function acessar(endereco, buscar) {
-  const sinal = AbortSignal.timeout(TEMPO_LIMITE);
+export async function acessar(endereco, buscar, tempo = TEMPO_LIMITE) {
+  const sinal = AbortSignal.timeout(tempo);
   let url = new URL(endereco);
 
   for (let salto = 0; salto <= MAXIMO_DE_SALTOS; salto++) {
@@ -101,7 +101,8 @@ async function coletarEmail(host, buscar) {
 export async function coletar(host, buscar) {
   const [seguro, comum, email] = await Promise.all([
     acessar(`https://${host}/`, buscar).catch((erro) => ({ erro })),
-    acessar(`http://${host}/`, buscar).catch((erro) => ({ erro })),
+    // Alguns sites ignoram http:// em vez de recusar, então a espera é menor.
+    acessar(`http://${host}/`, buscar, TEMPO_LIMITE / 2).catch((erro) => ({ erro })),
     coletarEmail(host, buscar),
   ]);
 
