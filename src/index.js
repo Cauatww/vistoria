@@ -8,6 +8,7 @@ import { avaliar } from "./regras.js";
 const CABECALHOS = {
   "Cache-Control": "no-store",
   "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+  "Cross-Origin-Resource-Policy": "same-origin",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
   "Referrer-Policy": "no-referrer",
   "Strict-Transport-Security": "max-age=31536000",
